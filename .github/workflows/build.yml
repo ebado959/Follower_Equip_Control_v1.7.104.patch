@@ -1,0 +1,18 @@
+name: Build SKSE Plugin
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup vcpkg
+        run: echo "VCPKG_ROOT=$env:VCPKG_INSTALLATION_ROOT" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Build
+        run: .\BuildRelease.bat
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: FollowerEquipControl-1.7.104
+          path: build/Release/*.dll
